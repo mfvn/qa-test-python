@@ -1,0 +1,16 @@
+[project]
+name = "globalsqa-banking-tests"
+version = "1.0.0"
+description = "Playwright E2E tests for GlobalSQA Banking Project"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--base-url=https://www.globalsqa.com/angularJs-protractor/BankingProject/",
+    "--screenshot=only-on-failure",
+    "--tracing=retain-on-failure",
+    "--html=playwright-report/index.html",
+    "--self-contained-html",
+    "-p", "no:warnings",
+]
