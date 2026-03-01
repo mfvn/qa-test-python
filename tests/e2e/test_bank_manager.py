@@ -20,12 +20,7 @@ class TestBankManagerFunctionality:
 
         assert "Customer added successfully" in captured["message"]
 
-        bank_manager_page.search_customer("John")
-        rows = page.locator("tbody tr")
-        expect(rows).to_have_count(1)
-        expect(rows.first).to_contain_text("John")
-        expect(rows.first).to_contain_text("Doe")
-        expect(rows.first).to_contain_text("E12345")
+        bank_manager_page.validate_customer("John", "Doe", "E12345")
 
     def test_should_open_account_for_existing_customer(self, page: Page, bank_manager_logged_in):
         bank_manager_page = BankManagerPage(page)
@@ -67,6 +62,8 @@ class TestBankManagerFunctionality:
         page.once("dialog", lambda dialog: dialog.accept())
         bank_manager_page.add_customer("Test", "User", "T12345")
 
+        bank_manager_page.validate_customer("Test", "User", "T12345")
+
         bank_manager_page.search_customer("Test")
         bank_manager_page.delete_customer("Test")
 
@@ -97,6 +94,8 @@ class TestBankManagerFunctionality:
         page.remove_listener("dialog", handle_dialog)
 
         assert "Customer added successfully" in captured["message"]
+
+        bank_manager_page.validate_customer("Temp", "DeleteTest", "X99999")
 
         bank_manager_page.home_btn.click()
         login_page.login_as_customer()

@@ -1,5 +1,5 @@
 from typing import Literal
-from playwright.sync_api import Page, Locator
+from playwright.sync_api import Page, Locator, expect
 
 
 class BankManagerPage:
@@ -45,3 +45,11 @@ class BankManagerPage:
     def delete_customer(self, name: str):
         row = self.page.locator("tr", has_text=name)
         row.get_by_role("button", name="Delete").click()
+
+    def validate_customer(self, first_name: str, last_name: str, post_code: str):
+        self.search_customer(first_name)
+        rows = self.page.locator("tbody tr")
+        expect(rows).to_have_count(1)
+        expect(rows.first).to_contain_text(first_name)
+        expect(rows.first).to_contain_text(last_name)
+        expect(rows.first).to_contain_text(post_code)

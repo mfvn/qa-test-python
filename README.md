@@ -107,11 +107,8 @@ Several tests fail due to bugs in the application itself — these are not test 
 
 | Test | Reason |
 |---|---|
-| `test_withdraw_money_successfully` | The withdrawal message element is never populated by the app |
-| `test_should_fail_withdrawal_with_insufficient_funds` | Same — the error message element stays empty |
-| `test_full_deposit_and_withdrawal_cycle_reflects_correct_final_balance` | Withdrawal step fails mid-cycle due to the same bug |
 | `test_should_record_a_credit_entry_after_deposit` | Transaction history is not recorded by the app |
-| `test_should_record_a_debit_entry_after_withdrawal` | Withdrawal broken; no transaction recorded |
+| `test_should_record_a_debit_entry_after_withdrawal` | Transaction history is not recorded by the app |
 | `test_reset_button_should_keep_all_transactions_visible` | No transactions exist to display |
 
 ## CI

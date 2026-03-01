@@ -1,4 +1,4 @@
-from playwright.sync_api import Page, Locator
+from playwright.sync_api import Page, Locator, expect
 
 
 class WithdrawlPage:
@@ -9,8 +9,11 @@ class WithdrawlPage:
         self.message: Locator = page.locator(".error")
 
     def withdraw(self, amount: int):
-        self.amount_input.click()
-        self.amount_input.press_sequentially(str(amount))
+        # Wait for the withdrawal form to be fully rendered before filling —
+        # without this, the amount input resolves to the deposit input (still in the DOM
+        # during AngularJS's digest cycle) and the withdrawal input stays empty
+        expect(self.withdraw_btn).to_be_visible()
+        self.amount_input.fill(str(amount))
         self.withdraw_btn.click()
 
     def get_message(self) -> str:
